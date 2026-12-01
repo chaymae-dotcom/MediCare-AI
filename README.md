@@ -75,7 +75,7 @@ RandomForest TinyLlama LoRA
       ▼
  Réponse Finale
 ```
-![diagramme de séquence](images/diagramme de séquence.jpg)
+
 ---
 
 # Technologies Utilisées
