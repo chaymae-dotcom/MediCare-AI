@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MediCare AI — Assistant Médical Intelligent</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Décorations lumineuses en arrière-plan -->
+  <div class="bg-decoration" aria-hidden="true">
+    <span class="orb orb-1"></span>
+    <span class="orb orb-2"></span>
+    <span class="orb orb-3"></span>
+    <div class="grid-pattern"></div>
+  </div>
+
+  <div class="app-shell">
+    <!-- Barre latérale rétractable (comme Gemini) -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-logo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M12 4v16M4 12h16" stroke-linecap="round" />
+            <circle cx="12" cy="12" r="9" opacity="0.35" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">MediCare <strong>AI</strong></span>
+          <span class="brand-badge">FR • EN • KO • AR</span>
+        </div>
+      </div>
+
+      <button class="btn-new-chat" id="newChatBtn" type="button">
+        <span>+</span> Nouvelle consultation
+      </button>
+
+      <div class="sidebar-section">
+        <p class="section-label">Espaces</p>
+        <nav class="nav-modes">
+          <button class="nav-item active" data-mode="chat" type="button">
+            <span class="nav-icon">💬</span>
+            <span>Assistant Médical</span>
+          </button>
+          <button class="nav-item" data-mode="diagnosis" type="button">
+            <span class="nav-icon">🩺</span>
+            <span>Prédiction Symptômes</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="sidebar-section history-box">
+        <div class="section-header">
+          <p class="section-label">Historique récent</p>
+          <button class="btn-clear-history" id="clearHistoryBtn" title="Effacer l'historique" type="button">
+            Effacer
+          </button>
+        </div>
+        <ul class="history-list" id="historyList">
+          <li class="history-empty">Aucune conversation récente</li>
+        </ul>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="status-pill">
+          <span class="status-dot" id="apiStatusDot"></span>
+          <span id="apiStatusText">API Connectée</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Zone principale -->
+    <main class="main-area">
+      <!-- Barre supérieure -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button
+            class="sidebar-toggle-btn"
+            id="menuToggleBtn"
+            title="Afficher / Masquer le menu"
+            aria-label="Menu"
+            type="button"
+          >
+            ☰
+          </button>
+          <div class="mode-indicator">
+            <span class="pill-tag" id="currentModeTag">Assistant IA</span>
+            <span class="model-info">TinyLlama-1.1B • LoRA Médical</span>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <button class="lang-toggle" id="langToggleBtn" title="Changer de langue" type="button">
+            🌐 <span id="langLabel">FR • FR/EN/KO/AR</span>
+          </button>
+
+          <button class="theme-toggle" id="themeToggleBtn" aria-label="Changer le thème" type="button">
+            <span class="theme-icon" id="themeIcon">🌙</span>
+            <span class="theme-label" id="themeLabel">Mode sombre</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Vue 1 : Chat Médical -->
+      <section class="view-container active" id="chatView">
+        <div class="chat-scroll" id="chatContainer">
+          <!-- Écran d'accueil Hero -->
+          <div class="hero" id="welcomeHero">
+            <div class="hero-pill">✨ Intelligence Artificielle au service de votre santé</div>
+            <h1 class="hero-title">Bonjour, comment puis-je vous aider aujourd'hui ?</h1>
+            <p class="hero-subtitle">
+              Posez vos questions médicales en français, anglais, coréen ou arabe, décrivez vos symptômes ou demandez des conseils de prévention.
+            </p>
+
+            <div class="suggestion-grid">
+              <button
+                class="suggestion-card"
+                data-prompt="Quels sont les symptômes d'une grippe saisonnière et comment la soulager ?"
+                type="button"
+              >
+                <span class="card-icon">🌡️</span>
+                <div class="card-body">
+                  <strong>Fièvre & Grippe (FR)</strong>
+                  <span>Symptômes, hydratation et repos recommandé</span>
+                </div>
+              </button>
+
+              <button
+                class="suggestion-card"
+                data-prompt="ما هي أسباب الصداع المتكرر ومتى يجب استشارة الطبيب؟"
+                type="button"
+              >
+                <span class="card-icon">🧠</span>
+                <div class="card-body" dir="rtl">
+                  <strong>أسباب الصداع المتكرر (AR)</strong>
+                  <span>استشارة طبية باللغة العربية</span>
+                </div>
+              </button>
+
+              <button
+                class="suggestion-card"
+                data-prompt="What are the early signs of dehydration and how can I treat it?"
+                type="button"
+              >
+                <span class="card-icon">💧</span>
+                <div class="card-body">
+                  <strong>Hydration & Care (EN)</strong>
+                  <span>Early signs of dehydration and daily relief</span>
+                </div>
+              </button>
+
+              <button
+                class="suggestion-card"
+                data-prompt="감기 증상을 완화하고 빠르게 회복하려면 어떻게 해야 하나요?"
+                type="button"
+              >
+                <span class="card-icon">🍵</span>
+                <div class="card-body">
+                  <strong>감기 회복 가이드 (KO)</strong>
+                  <span>한국어로 건강 및 증상 상담하기</span>
+                </div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Fil des messages -->
+          <div class="messages-list" id="messagesList"></div>
+        </div>
+
+        <!-- Zone de saisie -->
+        <div class="composer-wrapper">
+          <form class="composer" id="chatForm">
+            <textarea
+              id="messageInput"
+              rows="1"
+              placeholder="Décrivez vos symptômes ou posez votre question (FR / EN / KO / العربية)..."
+              required
+            ></textarea>
+            <button class="send-btn" id="sendBtn" type="submit" title="Envoyer">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+          </form>
+          <p class="disclaimer">
+            Cet assistant fournit des informations à titre éducatif et ne remplace pas un avis médical professionnel.
+          </p>
+        </div>
+      </section>
+
+      <!-- Vue 2 : Prédiction rapide par symptômes -->
+      <section class="view-container" id="diagnosisView">
+        <div class="diagnosis-panel">
+          <div class="diagnosis-header">
+            <span class="hero-pill">🩺 Analyse par symptômes</span>
+            <h2>Évaluation préliminaire des symptômes</h2>
+            <p>Sélectionnez ou saisissez vos symptômes actuels pour obtenir une orientation.</p>
+          </div>
+
+          <div class="symptom-chips" id="symptomChips">
+            <button type="button" class="chip" data-symptom="Fièvre">Fièvre</button>
+            <button type="button" class="chip" data-symptom="Toux sèche">Toux sèche</button>
+            <button type="button" class="chip" data-symptom="Fatigue intense">Fatigue intense</button>
+            <button type="button" class="chip" data-symptom="Maux de tête">Maux de tête</button>
+            <button type="button" class="chip" data-symptom="Maux de gorge">Maux de gorge</button>
+            <button type="button" class="chip" data-symptom="Nausées">Nausées</button>
+            <button type="button" class="chip" data-symptom="Douleurs musculaires">Douleurs musculaires</button>
+            <button type="button" class="chip" data-symptom="Essoufflement">Essoufflement</button>
+          </div>
+
+          <div class="diagnosis-actions">
+            <input
+              type="text"
+              id="customSymptomsInput"
+              placeholder="Ajoutez d'autres symptômes séparés par des virgules..."
+            />
+            <button type="button" class="btn-primary" id="runDiagnosisBtn">
+              Analyser les symptômes
+            </button>
+          </div>
+
+          <div class="diagnosis-result hidden" id="diagnosisResult"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

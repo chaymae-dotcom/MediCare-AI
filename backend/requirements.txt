@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+transformers
+peft
+joblib
+torch
+numpy
+pandas
+scikit-learn
